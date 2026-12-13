@@ -44,3 +44,12 @@ void Reservation::afficherReservation() const {
               << " - " << heureFin << std::endl;
     std::cout << "Statut : " <<statut << std::endl;
 }
+bool Reservation::chevaucheAvec(const Reservation& autre) const {
+    if (idLaboratoire != autre.idLaboratoire || date != autre.date) {
+        return false;
+    }
+    if (statut == "anulée" || autre.statut == "anulée") {
+        return false;
+    }
+    return heureDebut < autre.heureFin && autre.heureDebut < heureFin;
+}

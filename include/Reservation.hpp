@@ -23,6 +23,7 @@ class Reservation {
     std::string getHeureFin() const;
     std::string getSatut() const;
 
+    bool chevaucheAvec(const Reservation& autre) const;
     void annuler();
     void afficherReservation() const;
 };
