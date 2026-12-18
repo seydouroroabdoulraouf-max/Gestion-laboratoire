@@ -17,5 +17,21 @@ int main() {
     else {
         std::cout <<"Aucun conflit : test réussi !" <<std::endl;
     }
+    std::vector<Reservation> reservation = {r1, r3};
+
+    if (Reservation::laboratoireDisponible(
+        reservation, 2, "2026-12-15", "11:00", "12:00"
+    )) {
+        std::cout << "Erreur : le laboratoire devrait etre ocupé !" << std::endl;
+    } else {
+        std::cout << "Test réussi : laboratoire occupé !" << std::endl;
+    }
+    if (Reservation::laboratoireDisponible(
+        reservation, 2, "2026-12-15", "17:00", "18:00"
+    )) {
+        std::cout <<"Test réussi : laboratoire disponible !" << std::endl;
+    } else {
+        std::cout << " Erreur : le laboratoire devrait etre disponible !" <<std::endl;
+    }
     return 0;
 }

@@ -48,8 +48,26 @@ bool Reservation::chevaucheAvec(const Reservation& autre) const {
     if (idLaboratoire != autre.idLaboratoire || date != autre.date) {
         return false;
     }
-    if (statut == "Anulée" || autre.statut == "Anulée") {
+    if (statut == "anulée" || autre.statut == "anulée") {
         return false;
     }
     return heureDebut < autre.heureFin && autre.heureDebut < heureFin;
+}
+
+bool Reservation::laboratoireDisponible(
+    const std::vector<Reservation>& reservations,
+    int idLaboratoire,
+    const std::string& date,
+    const std::string& heureDebut,
+    const std::string& heureFin
+) {
+    Reservation nouvelleReservation(
+        0, 0, idLaboratoire, date, heureDebut, heureFin
+    );
+    for (const Reservation& reservation : reservations) {
+        if (nouvelleReservation.chevaucheAvec(reservation)) {
+            return false;
+        }
+    }
+    return true;
 }

@@ -2,6 +2,7 @@
 #define RESERVASION_HPP
 
 #include <string>
+#include <vector>
 
 class Reservation {
     private:
@@ -24,6 +25,13 @@ class Reservation {
     std::string getSatut() const;
 
     bool chevaucheAvec(const Reservation& autre) const;
+    static bool laboratoireDisponible(
+        const std::vector<Reservation>& reservations,
+        int idLaboratoire,
+        const std::string& date,
+        const std::string& heureDebut,
+        const std::string& heureFin
+    );
     void annuler();
     void afficherReservation() const;
 };
